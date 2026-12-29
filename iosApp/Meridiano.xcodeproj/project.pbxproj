@@ -1,0 +1,245 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		47D6E4A1BE5CA4CCFF200B01 /* MeridianoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D6E4A1BE5CA4CCFF200C01 /* MeridianoApp.swift */; };
+		47D6E4A1BE5CA4CCFF200B02 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 47D6E4A1BE5CA4CCFF200C02 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		47D6E4A1BE5CA4CCFF200C01 /* MeridianoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeridianoApp.swift; sourceTree = "<group>"; };
+		47D6E4A1BE5CA4CCFF200C02 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		47D6E4A1BE5CA4CCFF200C03 /* Meridiano.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Meridiano.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47D6E4A1BE5CA4CCFF200C04 /* Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Debug.plist; sourceTree = "<group>"; };
+		47D6E4A1BE5CA4CCFF200C05 /* Release.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Release.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		47D6E4A1BE5CA4CCFF200D01 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		47D6E4A1BE5CA4CCFF200E01 = {
+			isa = PBXGroup;
+			children = (
+				47D6E4A1BE5CA4CCFF200E02 /* Meridiano */,
+				47D6E4A1BE5CA4CCFF200E03 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		47D6E4A1BE5CA4CCFF200E02 /* Meridiano */ = {
+			isa = PBXGroup;
+			children = (
+				47D6E4A1BE5CA4CCFF200C01 /* MeridianoApp.swift */,
+				47D6E4A1BE5CA4CCFF200C02 /* Assets.xcassets */,
+				47D6E4A1BE5CA4CCFF200C04 /* Debug.plist */,
+				47D6E4A1BE5CA4CCFF200C05 /* Release.plist */,
+			);
+			path = Meridiano;
+			sourceTree = "<group>";
+		};
+		47D6E4A1BE5CA4CCFF200E03 /* Products */ = {
+			isa = PBXGroup;
+			children = (47D6E4A1BE5CA4CCFF200C03 /* Meridiano.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		47D6E4A1BE5CA4CCFF200A01 /* Meridiano */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47D6E4A1BE5CA4CCFF200F01 /* Build configuration list for PBXNativeTarget "Meridiano" */;
+			buildPhases = (
+				47D6E4A1BE5CA4CCFF200D02 /* Build Shared */,
+				47D6E4A1BE5CA4CCFF200D03 /* Sources */,
+				47D6E4A1BE5CA4CCFF200D01 /* Frameworks */,
+				47D6E4A1BE5CA4CCFF200D04 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Meridiano;
+			productName = Meridiano;
+			productReference = 47D6E4A1BE5CA4CCFF200C03 /* Meridiano.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		47D6E4A1BE5CA4CCFF200A02 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+			};
+			buildConfigurationList = 47D6E4A1BE5CA4CCFF200F02 /* Build configuration list for PBXProject "Meridiano" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (es, Base,);
+			mainGroup = 47D6E4A1BE5CA4CCFF200E01;
+			productRefGroup = 47D6E4A1BE5CA4CCFF200E03 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (47D6E4A1BE5CA4CCFF200A01 /* Meridiano */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		47D6E4A1BE5CA4CCFF200D04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (47D6E4A1BE5CA4CCFF200B02 /* Assets.xcassets in Resources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		47D6E4A1BE5CA4CCFF200D02 /* Build Shared */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build Shared";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\ncd \"$SRCROOT/..\"\n./gradlew :app:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		47D6E4A1BE5CA4CCFF200D03 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (47D6E4A1BE5CA4CCFF200B01 /* MeridianoApp.swift in Sources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		47D6E4A1BE5CA4CCFF201001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		47D6E4A1BE5CA4CCFF201002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		47D6E4A1BE5CA4CCFF201003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Meridiano/$(CONFIGURATION).plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Meridiano;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared,);
+				PRODUCT_BUNDLE_IDENTIFIER = es.meridiano.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		47D6E4A1BE5CA4CCFF201004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Meridiano/$(CONFIGURATION).plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Meridiano;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared,);
+				PRODUCT_BUNDLE_IDENTIFIER = es.meridiano.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		47D6E4A1BE5CA4CCFF200F01 /* Build configuration list for PBXNativeTarget "Meridiano" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47D6E4A1BE5CA4CCFF201003 /* Debug */,
+				47D6E4A1BE5CA4CCFF201004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47D6E4A1BE5CA4CCFF200F02 /* Build configuration list for PBXProject "Meridiano" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47D6E4A1BE5CA4CCFF201001 /* Debug */,
+				47D6E4A1BE5CA4CCFF201002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 47D6E4A1BE5CA4CCFF200A02 /* Project object */;
+}
