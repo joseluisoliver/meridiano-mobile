@@ -33,7 +33,7 @@ class DemoUiTest {
         Dispatchers.setMain(Dispatchers.Unconfined)
         try {
             val model = ProjectModel(local, false) { error("La demo no debe abrir una conexión") }
-            runComposeUiTest {
+            runDesktopComposeUiTest(width = 390, height = 800) {
                 setContent {
                     Box(Modifier.requiredSize(390.dp, 800.dp).testTag("mobile")) { Application(model) }
                 }

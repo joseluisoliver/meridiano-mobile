@@ -94,3 +94,8 @@ dependencies {
         add("ksp$it", libs.processor)
     }
 }
+
+// On a clean Mac, KSP2 needs the Kotlin/Native standard library before Room inspects suspend DAOs.
+tasks.matching { it.name.startsWith("kspKotlinIos") }.configureEach {
+    dependsOn(rootProject.tasks.matching { it.name == "commonizeNativeDistribution" })
+}
