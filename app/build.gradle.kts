@@ -8,6 +8,20 @@ plugins {
     alias(libs.plugins.room)
 }
 
+// Include the original export in each binary, without a platform resource loader.
+val generateDemo by tasks.registering {
+    val source = rootProject.layout.projectDirectory.file("demo.json")
+    val output = layout.buildDirectory.dir("generated/demo")
+    inputs.file(source)
+    outputs.dir(output)
+    doLast {
+        val bytes = source.asFile.readBytes().joinToString(",")
+        val file = output.get().file("es/meridiano/domain/DemoSource.kt").asFile
+        file.parentFile.mkdirs()
+        file.writeText("package es.meridiano.domain\ninternal val DEMO = byteArrayOf($bytes).decodeToString()\n")
+    }
+}
+
 kotlin {
     androidTarget()
     jvm("desktop")
@@ -19,11 +33,12 @@ kotlin {
         }
     }
     sourceSets {
+        commonMain { kotlin.srcDir(generateDemo) }
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
-            implementation(compose.materialIconsExtended)
+            implementation(libs.icons)
             implementation(libs.viewmodel)
             implementation(libs.koin)
             implementation(libs.coroutines)

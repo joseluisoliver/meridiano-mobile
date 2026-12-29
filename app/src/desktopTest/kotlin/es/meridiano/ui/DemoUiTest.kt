@@ -70,7 +70,7 @@ class DemoUiTest {
                 tap("Horas")
                 capture("horas")
                 onNodeWithContentDescription("Ajustes y sesión").performClick()
-                tap("Reiniciar la demo")
+                onNodeWithText("Reiniciar la demo").performScrollTo().performClick()
                 tap("Reiniciar")
                 onNodeWithText("6,5 de 12 h").assertExists()
                 assertEquals(29500L, local.row!!.workspace.metrics.cost)

@@ -71,7 +71,7 @@ fun Summary(w: Workspace, updated: String, scroll: ScrollState, open: (Long) -> 
                     StageLabel(stage)
                     Spacer(Modifier.weight(1f))
                     Text((m.statusCounts[stage.id] ?: 0).toString(), fontWeight = FontWeight.Bold)
-                    Icon(Icons.Outlined.ChevronRight, null, tint = colors.onSurfaceVariant)
+                    Icon(ArrowRight, null, tint = colors.onSurfaceVariant)
                 }
             }
         }
@@ -99,7 +99,7 @@ private fun Decision(top: Impact, w: Workspace, open: () -> Unit) {
         }
         Column(Modifier.padding(19.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.AccountTree, null, tint = Mint, modifier = Modifier.size(19.dp))
+                Icon(Icons.Outlined.Share, null, tint = Mint, modifier = Modifier.size(19.dp))
                 Text("Qué desbloquea la entrega", style = type.labelLarge, color = Color.White)
             }
             Text(top.issue.title, style = type.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White)
@@ -109,7 +109,7 @@ private fun Decision(top: Impact, w: Workspace, open: () -> Unit) {
             Row(wide, verticalAlignment = Alignment.CenterVertically) {
                 Text(top.issue.key + "   /   " + stages.first { it.id == top.issue.status }.label,
                     Modifier.weight(1f), color = Color.White, style = type.labelLarge)
-                Icon(Icons.Outlined.ArrowOutward, "Abrir tarea", tint = Color.White,
+                Icon(OpenArrow, "Abrir tarea", tint = Color.White,
                     modifier = Modifier.background(Color.White.copy(.15f), CircleShape).padding(7.dp).size(20.dp))
             }
         }

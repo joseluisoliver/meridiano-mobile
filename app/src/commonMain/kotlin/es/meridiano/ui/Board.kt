@@ -28,7 +28,7 @@ private fun Selector(name: String, all: String, choices: List<Pair<Long, String>
     Box {
         OutlinedButton({ show = true }, Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 12.dp)) {
             Text(choices.find { it.first == selected }?.second ?: name, Modifier.weight(1f, fill = false))
-            Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp))
+            Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(18.dp))
         }
         DropdownMenu(show, { show = false }) {
             DropdownMenuItem({ Text(all) }, { show = false; set(null) })
@@ -124,7 +124,7 @@ fun Status(model: ProjectModel, s: Screen, issue: Issue) {
             .clickable(enabled = editable && !s.busy, role = Role.Button, onClickLabel = "Cambiar estado") { show = true }
             .semantics { contentDescription = "Estado de " + issue.key }, verticalAlignment = Alignment.CenterVertically) {
             StageLabel(stages.first { it.id == issue.status })
-            if (editable) Icon(Icons.Outlined.ExpandMore, null, Modifier.size(20.dp))
+            if (editable) Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(20.dp))
         }
         DropdownMenu(show, { show = false }) {
             stages.forEach { stage ->
@@ -156,7 +156,7 @@ private fun Link(issue: Issue, open: (Long) -> Unit) {
         val stage = stages.first { it.id == issue.status }
         Icon(stage.icon, stage.label, Modifier.size(19.dp), tint = colors.primary)
         Text(issue.key + " · " + issue.title, Modifier.weight(1f), style = type.bodyMedium)
-        Icon(Icons.Outlined.ChevronRight, null)
+        Icon(ArrowRight, null)
     }
 }
 

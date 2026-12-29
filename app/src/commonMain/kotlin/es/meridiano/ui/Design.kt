@@ -94,9 +94,9 @@ fun Action(label: String, enabled: Boolean = true, secondary: Boolean = false, o
 
 data class Stage(val id: String, val label: String, val icon: ImageVector, val tone: Color)
 val stages = listOf(
-    Stage("todo", "Pendiente", Icons.Outlined.RadioButtonUnchecked, Color(0xFF68708B)),
-    Stage("in_progress", "En curso", Icons.Outlined.Timelapse, Color(0xFF3368C9)),
-    Stage("review", "En revisión", Icons.Outlined.Visibility, Color(0xFFAA5800)),
+    Stage("todo", "Pendiente", PendingIcon, Color(0xFF68708B)),
+    Stage("in_progress", "En curso", ProgressIcon, Color(0xFF3368C9)),
+    Stage("review", "En revisión", ReviewIcon, Color(0xFFAA5800)),
     Stage("done", "Finalizada", Icons.Outlined.CheckCircle, Color(0xFF00765F)),
 )
 

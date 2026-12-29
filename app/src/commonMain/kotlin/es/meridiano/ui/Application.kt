@@ -24,9 +24,9 @@ import androidx.compose.ui.unit.*
 import es.meridiano.domain.*
 
 private enum class Section(val label: String, val icon: ImageVector) {
-    HOME("Resumen", Icons.Outlined.SpaceDashboard),
-    BOARD("Tablero", Icons.Outlined.ViewKanban),
-    TIME("Horas", Icons.Outlined.Schedule)
+    HOME("Resumen", SummaryIcon),
+    BOARD("Tablero", BoardIcon),
+    TIME("Horas", ClockIcon)
 }
 
 @Composable
@@ -59,7 +59,7 @@ private fun Notice(s: Screen, model: ProjectModel) {
 
 @Composable
 private fun Access(model: ProjectModel, s: Screen, systemBack: @Composable (Boolean, () -> Unit) -> Unit) {
-    var login by remember { mutableStateOf(false) }
+    var login by remember { mutableStateOf(s.showConnection) }
     var server by remember { mutableStateOf(s.server) }
     fun back() {
         login = false
@@ -229,7 +229,7 @@ private fun Header(s: Screen, model: ProjectModel, nested: Boolean, back: () -> 
                         Text(s.workspace?.project?.name ?: "Meridiano", style = type.titleSmall,
                             fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    if (!nested && s.projects.size > 1) Icon(Icons.Outlined.ExpandMore, null)
+                    if (!nested && s.projects.size > 1) Icon(Icons.Outlined.KeyboardArrowDown, null)
                 }
                 DropdownMenu(expanded, { expanded = false }) {
                     s.projects.forEach { project ->
@@ -248,6 +248,8 @@ private fun Header(s: Screen, model: ProjectModel, nested: Boolean, back: () -> 
 @Composable
 private fun Settings(model: ProjectModel, s: Screen) {
     var reset by remember { mutableStateOf(false) }
+    var changing by remember { mutableStateOf(false) }
+    var destination by remember { mutableStateOf(s.server) }
     Page {
         Heading("Ajustes", true)
         Panel {
@@ -255,7 +257,15 @@ private fun Settings(model: ProjectModel, s: Screen) {
             Text(s.user.email)
             Line("Origen", if (s.demo) "Demo local" else s.server)
             Line("Actualización", s.snapshot?.updated ?: "Pendiente")
-            if (!s.demo) Hint("Para cambiar de servidor, cierra la sesión y elige «Conectar con Meridiano». Los borradores se borrarán al salir.")
+            if (!s.demo) Hint("Los borradores se borrarán al cerrar sesión.")
+        }
+        Panel {
+            Heading("Servidor")
+            OutlinedTextField(destination, { destination = it }, wide, enabled = !s.busy,
+                singleLine = true, label = { Text("Dirección del servidor") },
+                placeholder = { Text("https://proyectos.ejemplo.es") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
+            Action("Cambiar servidor", !s.busy && destination.isNotBlank(), secondary = true) { changing = true }
         }
         Panel {
             Heading("Apariencia")
@@ -270,6 +280,10 @@ private fun Settings(model: ProjectModel, s: Screen) {
         if (s.demo) Action("Reiniciar la demo", !s.busy, secondary = true) { reset = true }
         Action(if (s.demo) "Salir de la demo" else "Cerrar sesión", !s.busy) { model.logout() }
     }
+    if (changing) Confirm("¿Cambiar servidor?",
+        if (s.demo) "Saldrás de la demo. Tus cambios quedarán en este dispositivo."
+        else "Se cerrará la sesión actual y se descartarán los borradores.",
+        "Continuar", { changing = false }) { changing = false; model.logout(destination) }
     if (reset) Confirm("¿Reiniciar la demo?", "Se restaurarán las tareas y los partes de ejemplo.",
         "Reiniciar", { reset = false }) { reset = false; model.demo(reset = true) }
 }

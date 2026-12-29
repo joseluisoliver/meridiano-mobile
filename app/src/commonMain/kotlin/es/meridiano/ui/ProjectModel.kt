@@ -23,6 +23,7 @@ data class Draft(
 data class Screen(
     val theme: Theme = Theme.SYSTEM,
     val server: String = "",
+    val showConnection: Boolean = false,
     val user: User? = null,
     val demo: Boolean = false,
     val projects: List<Project> = emptyList(),
@@ -184,10 +185,17 @@ class ProjectModel(
         s = Screen(theme = s.theme, server = s.server, message = message, busy = s.busy)
     }
 
-    fun logout() = runOnce {
+    fun logout(nextServer: String? = null) = runOnce {
+        val origin = nextServer?.let {
+            try { serverOrigin(it, debug) } catch (e: IllegalArgumentException) {
+                s = s.copy(message = e.message)
+                return@runOnce
+            }
+        }
         val api = remote
         remote = null
         clear()
+        if (origin != null) s = s.copy(server = origin, showConnection = true)
         if (api != null) {
             try {
                 withTimeout(5_000) { api.logout() }

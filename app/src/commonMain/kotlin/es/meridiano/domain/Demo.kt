@@ -9,41 +9,36 @@ import kotlinx.serialization.json.Json
 
 val demoUser = User(1, "Inés Vega", "ines@example.invalid", "member")
 
-// Offline adaptation of tools/example.json. The v1 export links by key, the API links by ID.
-private const val DEMO = """
-{
-  "version": 1,
-  "project": {"key":"APP", "name":"Lanzamiento de la app", "budget":1000, "hourly_cost":50},
-  "issues": [
-    {"key":"APP-1", "title":"Diseño", "status":"done", "estimate_hours":3,
-     "description":"Preparar los iconos y las capturas para las fichas de las tiendas.",
-     "owner":2, "sprint":1},
-    {"key":"APP-2", "title":"Desplegar API", "status":"review", "estimate_hours":4,
-     "description":"Revisar el despliegue en producción y comprobar que el inicio de sesión responde antes de validar las apps.",
-     "owner":1, "sprint":1, "priority":"urgent", "dueIn":0},
-    {"key":"APP-3", "title":"Validar Android", "status":"todo", "estimate_hours":2,
-     "description":"Instalar la versión candidata en Android y probar el acceso y las notificaciones.",
-     "owner":3, "sprint":2, "priority":"high", "dueIn":1},
-    {"key":"APP-4", "title":"Validar iOS", "status":"todo", "estimate_hours":2,
-     "description":"Probar la versión candidata en iPhone y verificar la sincronización con la API.",
-     "owner":1, "sprint":2, "priority":"high", "dueIn":1},
-    {"key":"APP-5", "title":"Publicar en tiendas", "status":"todo", "estimate_hours":1,
-     "description":"Enviar las versiones validadas a Google Play y App Store y revisar las fichas públicas.",
-     "owner":2, "sprint":2, "dueIn":2}
-  ],
-  "dependencies": [
-    {"issue_key":"APP-2", "depends_on_key":"APP-1"},
-    {"issue_key":"APP-3", "depends_on_key":"APP-2"},
-    {"issue_key":"APP-4", "depends_on_key":"APP-2"},
-    {"issue_key":"APP-5", "depends_on_key":"APP-3"},
-    {"issue_key":"APP-5", "depends_on_key":"APP-4"}
-  ],
-  "time_entries": [
-    {"issue_key":"APP-1", "work_date":"2026-03-12", "hours":3, "hourly_cost":40, "note":"Iconos y capturas"},
-    {"issue_key":"APP-2", "work_date":"2026-03-16", "hours":3.5, "hourly_cost":50, "note":"Despliegue inicial"}
-  ]
-}
-"""
+// demo.json supplies the graph, hours, rates and workflow. Only the localised copy
+// and attributes missing from the example are supplied by the app.
+private data class Details(
+    val title: String, val description: String, val owner: Long, val sprint: Long,
+    val priority: String = "medium", val dueIn: Int? = null, val note: String? = null,
+)
+
+private val translations = mapOf(
+    "Design" to Details(
+        "Diseño", "Preparar los iconos y las capturas para las fichas de las tiendas.",
+        owner = 2, sprint = 1, note = "Iconos y capturas",
+    ),
+    "Deploy API" to Details(
+        "Desplegar API",
+        "Revisar el despliegue en producción y comprobar que el inicio de sesión responde antes de validar las apps.",
+        owner = 1, sprint = 1, priority = "urgent", dueIn = 0, note = "Despliegue inicial",
+    ),
+    "Check Android" to Details(
+        "Validar Android", "Instalar la versión candidata en Android y probar el acceso y las notificaciones.",
+        owner = 3, sprint = 2, priority = "high", dueIn = 1,
+    ),
+    "Check iOS" to Details(
+        "Validar iOS", "Probar la versión candidata en iPhone y verificar la sincronización con la API.",
+        owner = 1, sprint = 2, priority = "high", dueIn = 1,
+    ),
+    "Release to stores" to Details(
+        "Publicar en tiendas", "Enviar las versiones validadas a Google Play y App Store y revisar las fichas públicas.",
+        owner = 2, sprint = 2, dueIn = 2,
+    ),
+)
 
 @Serializable
 private data class Export(
@@ -64,8 +59,6 @@ private data class ExportProject(
 private data class ExportIssue(
     val key: String, val title: String, val status: String,
     @SerialName("estimate_hours") val estimate: Amount,
-    val description: String, val owner: Long, val sprint: Long,
-    val priority: String = "medium", val dueIn: Int? = null,
 )
 
 @Serializable
@@ -80,29 +73,36 @@ private data class ExportEntry(
     @SerialName("work_date") val date: String,
     val hours: Amount,
     @SerialName("hourly_cost") val rate: Amount,
-    val note: String,
+    val note: String? = null,
 )
 
 fun demoWorkspace(): Workspace {
-    val data = Json.decodeFromString(Export.serializer(), DEMO)
+    val data = Json { ignoreUnknownKeys = true }.decodeFromString(Export.serializer(), DEMO)
     require(data.version == 1)
-    val project = with(data.project) { Project(1, key, name, "manager", budget, rate) }
+    val project = with(data.project) {
+        val label = if (name == "Spring release") "Lanzamiento de la app" else name
+        Project(1, key, label, "manager", budget, rate)
+    }
+    val details = data.issues.associate { it.key to translations[it.title] }
     val start = LocalDate.parse(today())
     val issues = data.issues.mapIndexed { index, task ->
+        val extra = details[task.key]
         Issue(
-            id = index + 1L, key = task.key, title = task.title, status = task.status,
-            estimateHours = task.estimate, priority = task.priority, description = task.description,
-            assigneeId = task.owner, sprintId = task.sprint,
-            dueDate = task.dueIn?.let { (start + DatePeriod(days = it)).toString() },
+            id = index + 1L, key = task.key, title = extra?.title ?: task.title, status = task.status,
+            estimateHours = task.estimate, priority = extra?.priority ?: "medium", description = extra?.description,
+            assigneeId = extra?.owner, sprintId = extra?.sprint,
+            dueDate = extra?.dueIn?.let { (start + DatePeriod(days = it)).toString() },
         )
     }
     val byKey = issues.associateBy { it.key }
     val edges = data.dependencies.map {
-        Dependency(byKey.getValue(it.issue).id, byKey.getValue(it.parent).id)
+        // Preserve invalid references outside the ID space so ranking() can warn.
+        Dependency(byKey[it.issue]?.id ?: 0L, byKey[it.parent]?.id ?: 0L)
     }
     val entries = data.entries.mapIndexed { index, entry ->
         val issue = byKey.getValue(entry.issue)
-        TimeEntry(index + 1L, issue.id, issue.assigneeId, entry.hours, entry.date, entry.rate, entry.note)
+        val note = entry.note ?: details[entry.issue]?.note
+        TimeEntry(index + 1L, issue.id, issue.assigneeId, entry.hours, entry.date, entry.rate, note)
     }
     return Workspace(
         project, issues.withTotals(entries),

@@ -73,7 +73,7 @@ fun Hours(model: ProjectModel, s: Screen, w: Workspace, mine: Boolean, toggle: (
                         Hint(w.owner(row.userId) + "  ·  " + euros(row.hourlyCost) + "/h", Modifier.weight(1f))
                         if (canDelete(w.project, user, row)) {
                             IconButton({ deleting = row }, enabled = !s.busy && !s.offline) {
-                                Icon(Icons.Outlined.DeleteOutline, "Eliminar parte de " + issue?.key, tint = colors.error)
+                                Icon(Icons.Outlined.Delete, "Eliminar parte de " + issue?.key, tint = colors.error)
                             }
                         }
                     }
