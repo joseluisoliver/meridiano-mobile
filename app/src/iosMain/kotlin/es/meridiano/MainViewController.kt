@@ -8,9 +8,7 @@ import es.meridiano.ui.Application
 import es.meridiano.ui.ProjectModel
 import io.ktor.client.engine.darwin.Darwin
 import kotlinx.cinterop.ExperimentalForeignApi
-import platform.Foundation.NSDocumentDirectory
-import platform.Foundation.NSFileManager
-import platform.Foundation.NSUserDomainMask
+import platform.Foundation.*
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.Platform
 
@@ -23,9 +21,10 @@ fun MainViewController() = ComposeUIViewController {
         createModel(Room.databaseBuilder<LocalDb>(name = "$folder/meridiano.db"), Platform.isDebugBinary) {
             Darwin.create {
                 configureSession {
-                    HTTPCookieStorage = null
-                    HTTPShouldSetCookies = false
-                    URLCache = null
+                    setHTTPCookieStorage(null)
+                    setHTTPShouldSetCookies(false)
+                    setURLCache(null)
+                    setURLCredentialStorage(null)
                 }
             }
         }
