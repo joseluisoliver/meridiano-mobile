@@ -23,6 +23,7 @@ val generateDemo by tasks.registering {
 }
 
 kotlin {
+    jvmToolchain(17)
     androidTarget()
     jvm("desktop")
     listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {
@@ -77,6 +78,10 @@ kotlin {
 android {
     namespace = "es.meridiano"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     defaultConfig {
         applicationId = "es.meridiano.mobile"
         minSdk = 26
@@ -93,9 +98,4 @@ dependencies {
     listOf("Android", "IosX64", "IosArm64", "IosSimulatorArm64", "Desktop").forEach {
         add("ksp$it", libs.processor)
     }
-}
-
-// On a clean Mac, KSP2 needs the Kotlin/Native standard library before Room inspects suspend DAOs.
-tasks.matching { it.name.startsWith("kspKotlinIos") }.configureEach {
-    dependsOn(rootProject.tasks.matching { it.name == "commonizeNativeDistribution" })
 }

@@ -16,6 +16,14 @@ Con la aplicación instalada, activa el modo avión y elige **Probar la demo**. 
 
 El reinicio restaura la exportación original y mantiene la apariencia. **Salir de la demo** conserva los cambios en el dispositivo.
 
+### Capturas del recorrido
+
+Interfaz compartida ejecutada con Compose en la JVM a 390 × 800. Las capturas muestran el resumen inicial y el tablero y los partes tras registrar 1,5 h. También están disponibles el [inicio](docs/capturas/inicio.png) y el [detalle](docs/capturas/tarea.png).
+
+| Resumen | Tablero | Horas |
+| --- | --- | --- |
+| ![Resumen de entrega](docs/capturas/resumen.png) | ![Tareas pendientes](docs/capturas/tablero.png) | ![Partes registrados](docs/capturas/horas.png) |
+
 ## Construcción desde un clon limpio
 
 Usa la rama `feat/meridiano-mobile`, JDK 17 y el Wrapper incluido. La primera compilación descarga Gradle y las dependencias. Las versiones se fijan en [el catálogo](gradle/libs.versions.toml). El módulo compartido y la aplicación Android se llaman `:app`. Las órdenes se ejecutan desde la raíz.

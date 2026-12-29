@@ -248,6 +248,23 @@ class ProjectModelTest {
     }
 
     @Test
+    fun onlyAValidServerChangeEndsTheSessionAndClearsPrivateData() = scenario {
+        model.saveDraft(part)
+        model.logout("http://server.example.test")
+        advanceUntilIdle()
+        assertFalse(server.closed)
+        assertEquals(part, screen.drafts[4L])
+        model.logout("https://NEW.example.test/")
+        advanceUntilIdle()
+        assertTrue(server.closed)
+        assertEquals("https://new.example.test", screen.server)
+        assertTrue(screen.showConnection)
+        assertNull(screen.user)
+        assertNull(screen.snapshot)
+        assertTrue(screen.drafts.isEmpty())
+    }
+
+    @Test
     fun logoutAccountChangeAndExpiryPurgeTheSession() = scenario {
         model.saveDraft(part)
         model.logout()
