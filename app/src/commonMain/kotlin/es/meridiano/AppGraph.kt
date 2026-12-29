@@ -17,9 +17,11 @@ fun createModel(builder: RoomDatabase.Builder<LocalDb>, debug: Boolean, engine: 
         })
     }
     return graph.koin.get<ProjectModel>().also {
-        it.addCloseable {
-            graph.koin.get<LocalDb>().close()
-            graph.close()
-        }
+        it.addCloseable(object : AutoCloseable {
+            override fun close() {
+                graph.koin.get<LocalDb>().close()
+                graph.close()
+            }
+        })
     }
 }
