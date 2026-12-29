@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "exported_at": "2026-03-16T12:00:00+01:00",
+  "project": {
+    "key": "APP",
+    "name": "Spring release",
+    "budget": 1000,
+    "hourly_cost": 50
+  },
+  "sprints": [],
+  "issues": [
+    {
+      "key": "APP-1",
+      "title": "Design",
+      "status": "done",
+      "estimate_hours": 3
+    },
+    {
+      "key": "APP-2",
+      "title": "Deploy API",
+      "status": "review",
+      "estimate_hours": 4
+    },
+    {
+      "key": "APP-3",
+      "title": "Check Android",
+      "status": "todo",
+      "estimate_hours": 2
+    },
+    {
+      "key": "APP-4",
+      "title": "Check iOS",
+      "status": "todo",
+      "estimate_hours": 2
+    },
+    {
+      "key": "APP-5",
+      "title": "Release to stores",
+      "status": "todo",
+      "estimate_hours": 1
+    }
+  ],
+  "dependencies": [
+    {
+      "issue_key": "APP-2",
+      "depends_on_key": "APP-1"
+    },
+    {
+      "issue_key": "APP-3",
+      "depends_on_key": "APP-2"
+    },
+    {
+      "issue_key": "APP-4",
+      "depends_on_key": "APP-2"
+    },
+    {
+      "issue_key": "APP-5",
+      "depends_on_key": "APP-3"
+    },
+    {
+      "issue_key": "APP-5",
+      "depends_on_key": "APP-4"
+    }
+  ],
+  "time_entries": [
+    {
+      "issue_key": "APP-1",
+      "work_date": "2026-03-12",
+      "hours": 3,
+      "hourly_cost": 40
+    },
+    {
+      "issue_key": "APP-2",
+      "work_date": "2026-03-16",
+      "hours": 3.5,
+      "hourly_cost": 50
+    }
+  ]
+}
